@@ -12,6 +12,7 @@ permalink: /write/
 <label>摘要<input name="summary" maxlength="160" placeholder="留空時取內文開頭"></label>
 <div class="pair"><label>日期<input name="stamp" type="date" required></label><label>分類<input name="category" required value="創作筆記" maxlength="24"></label></div>
 <label>標籤（以逗號分隔）<input name="tags" required placeholder="記憶、AI、音遊"></label>
+<div id="suggestions" class="filters" aria-label="插入現有標籤"></div>
 <label>網址代稱<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" title="小寫英文字母、數字及連字號" maxlength="65"></label>
 <small id="permalink"></small>
 <label>內文<textarea name="body" required rows="12" placeholder="支援 Markdown 標題、段落、連結與清單"></textarea></label>

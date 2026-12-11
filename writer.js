@@ -46,7 +46,7 @@ form.onsubmit=e=>{
   const metadata={
     layout:'default',section:'notes',key:slug,permalink:'/'+slug+'/',
     title:data.headline.trim(),stamp:data.stamp,category:data.category.trim(),tags,
-    summary:data.summary.trim() || body.replace(/[#*_`>]/g,'').replace(/\s+/g,' ').slice(0,65)
+    summary:data.summary.trim() || body.replace(/[#*_`>]/g,'').replace(/\s+/g,' ').trim().slice(0,65)
   };
   const yaml=Object.entries(metadata).map(([key,value])=>key+': '+JSON.stringify(value)).join('\n');
   const file=new Blob(['---\n'+yaml+'\n---\n'+body+'\n'],{type:'text/markdown;charset=utf-8'});
@@ -56,4 +56,28 @@ form.onsubmit=e=>{
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   notice.textContent='已產生 '+link.download+'，提交至 GitHub 後才會公開。';
+};
+for(const topic of document.querySelectorAll('#results [data-text]')){
+  const tags=JSON.parse(topic.dataset.topics || '[]') || [];
+  for(const tag of tags) {
+    const suggestions=document.querySelector('#suggestions');
+    if(Array.from(suggestions.children).some(el=>el.textContent===tag))continue;
+    const option=document.createElement('button');
+    option.type='button';
+    option.textContent=tag;
+    option.onclick=()=>{
+      const selected=new Set(fields.tags.value.split(/[,，、]/).map(t=>t.trim()).filter(Boolean));
+      if(selected.has(tag)) selected.delete(tag);
+      else selected.add(tag);
+      fields.tags.value=[...selected].join('、');
+      fields.tags.dispatchEvent(new Event('input'));
+    };
+    suggestions.append(option);
+  }
+}
+fields.tags.oninput=()=>{
+  const selected=fields.tags.value.split(/[,，、]/).map(t=>t.trim());
+  for(const button of document.querySelectorAll('#suggestions button')){
+    button.setAttribute('aria-pressed',selected.includes(button.textContent));
+  }
 };

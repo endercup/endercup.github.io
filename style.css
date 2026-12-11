@@ -142,3 +142,8 @@ nav{order:3;width:100%;justify-content:space-between;margin:0}
 .zoom button{padding:.3rem .6rem}
 footer .wrap{font-size:.75rem;gap:.25rem}
 }
+
+.space.highlight line{opacity:.16}
+.space.highlight line.connected{stroke:#dccfff;stroke-width:2;opacity:1}
+.space.highlight a:not(.neighbor){opacity:.46}
+.space a.neighbor{border-color:#ddd3ff;box-shadow:0 0 18px #af9dff33}

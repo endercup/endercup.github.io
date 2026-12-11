@@ -111,6 +111,25 @@ function network(view){
       edges.push({line,node,link});
     }
   }
+  function highlight(node) {
+    const neighbors = new Set([node]);
+    for(const edge of edges) {
+      const connected = edge.node===node || edge.link===node;
+      edge.line.classList.toggle('connected',connected);
+      if(connected){
+        neighbors.add(edge.node);
+        neighbors.add(edge.link);
+      }
+    }
+    space.classList.toggle('highlight',!!node);
+    for(const point of points.keys()) point.classList.toggle('neighbor',neighbors.has(point));
+  }
+  for(const node of [...topics,...articles]) {
+    node.onpointerenter=()=>highlight(node);
+    node.onpointerleave=()=>highlight(null);
+    node.onfocus=()=>highlight(node);
+    node.onblur=()=>highlight(null);
+  }
   let scale, x, y;
   function render(){
     space.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')';
@@ -140,7 +159,20 @@ function network(view){
       topics.forEach((el,i)=>points.set(el,{x:i%2?108:-108,y:(i-(topics.length-1)/2)*105+51}));
     } else {
       ring(articles,335*factor,224*factor,-Math.PI/2);
-      ring(topics,160*factor,106*factor,0);
+      // Put topics near the articles that mention them.
+      function angle(node) {
+        const group=labels.get(node.textContent);
+        const sum=group.reduce((total,item)=>{
+          const p=points.get(item);
+          return [total[0]+p.x/335,total[1]+p.y/224];
+        },[0,0]);
+        return Math.atan2(sum[1],sum[0]);
+      }
+      const sorted=[...topics].sort((a,b)=>angle(a)-angle(b));
+      const step=2*Math.PI/sorted.length;
+      const offsets=sorted.map((node,i)=>angle(node)-i*step);
+      const rotation=Math.atan2(offsets.reduce((s,a)=>s+Math.sin(a),0),offsets.reduce((s,a)=>s+Math.cos(a),0));
+      ring(sorted,158*factor,101*factor,rotation);
     }
     render();
   }
@@ -154,7 +186,7 @@ function network(view){
   }
   minus.onclick=()=>zoom(.8);
   plus.onclick=()=>zoom(1.25);
-  home.onclick=reset;
+  home.onclick=()=>{highlight(null);reset()};
   let drag, moved=false;
   view.ondragstart=()=>false;
   view.onpointerdown=e=>{
@@ -174,7 +206,7 @@ function network(view){
     else { x=drag.x+dx; y=drag.y+dy; }
     render();
   };
-  view.onpointerup=view.onpointercancel=()=>{drag=null};
+  view.onpointerup=view.onpointercancel=()=>{drag=null;if(moved)highlight(null)};
   view.addEventListener('click',e=>{if(moved && e.detail) e.preventDefault()},true);
   view.addEventListener('focusin',e=>{
     if(!points.has(e.target) || drag)return;

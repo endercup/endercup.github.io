@@ -53,6 +53,6 @@
 {% else %}{{ content }}{% endif %}
 <footer><div class="wrap row"><span>德杯　/　ENDERCUP</span><a href="/archive/">時間軸</a><a href="#top">回到頁首</a></div></footer>
 <dialog aria-label="搜尋全站"><div class="row"><input type="search" placeholder="搜尋專案、筆記或關鍵字" aria-label="搜尋關鍵字"><button id="close">關閉</button></div>
-<div id="results">{% for item in entries %}<a class="entry" href="{{ item.url }}" data-text="{{ item.tags | join: ' ' | escape }} {{ item.summary | escape }} {{ item.content | strip_html | escape }}">{{ item.title | escape }}<small>{{ item.category | escape }}</small></a>{% endfor %}</div><p id="empty" hidden>找不到符合的內容，試試「記憶」或「BPM」。</p></dialog>
+<div id="results">{% for item in entries %}<a class="entry" href="{{ item.url }}" data-topics="{{ item.tags | jsonify | escape }}" data-text="{{ item.tags | join: ' ' | escape }} {{ item.summary | escape }} {{ item.content | strip_html | escape }}">{{ item.title | escape }}<small>{{ item.category | escape }}</small></a>{% endfor %}</div><p id="empty" hidden>找不到符合的內容，試試「記憶」或「BPM」。</p></dialog>
 <script defer src="/garden.js"></script>
 </body></html>
