@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}德杯</title>
+<meta name="description" content="{{ page.summary | default: '德杯的個人網站，收錄大肥魚、RhyDive 世界泡、音樂遊戲製譜與文字筆記。' | escape }}">
+<meta name="theme-color" content="#090a17">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg">
+<script defer src="/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">德杯</a>
+<nav><a href="/#projects">專案與創作</a><a href="/#notes">筆記</a><a href="/#about">關於</a></nav>
+<button class="search" aria-label="搜尋全站" title="搜尋全站"></button>
+</div></header>
+{% assign entries = site.pages | where_exp: "item", "item.stamp" | sort: "stamp" | reverse %}
+{% if page.stamp %}
+<main id="main" class="reader">
+<a class="back" href="/#{{ page.section }}">{{ page.category }} ／ {{ page.stamp }}</a>
+<h1>{{ page.title }}</h1>
+<p class="lead">{{ page.summary }}</p>
+{% if page.art == 'dive' %}<div class="demo"><canvas aria-hidden="true"></canvas><button class="motion">暫停動畫</button></div>
+<p class="caption">拖曳世界泡，觀察兩組波紋重疊的變化。鍵盤可使用方向鍵移動。</p>{% endif %}
+{% if page.art == 'beat' %}
+<div class="tempo">
+<div class="tempos" aria-label="選擇速度"><button>116</button><button aria-pressed="true">174</button><button>348</button> BPM</div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="row"><output>每拍 344.8 毫秒</output><button id="play">播放節拍</button></div>
+</div>
+<p class="caption">四拍節拍器，第一拍音高較高。聲音由瀏覽器合成。</p>{% endif %}
+<div class="prose">{{ content }}</div>
+<aside><h2>延伸閱讀</h2>
+{% for item in entries %}{% if page.related contains item.key %}<a class="entry" href="{{ item.url }}">{{ item.title }}<small>{{ item.category }}</small></a>{% endif %}{% endfor %}
+</aside>
+</main>
+{% else %}{{ content }}{% endif %}
+<footer><div class="wrap row"><span>德杯　/　ENDERCUP</span><a href="#top">回到頁首</a></div></footer>
+<dialog aria-label="搜尋全站"><div class="row"><input type="search" placeholder="搜尋專案、筆記或關鍵字" aria-label="搜尋關鍵字"><button id="close">關閉</button></div>
+<div id="results">{% for item in entries %}<a class="entry" href="{{ item.url }}" data-text="{{ item.content | strip_html | escape }}">{{ item.title }}<small>{{ item.category }}</small></a>{% endfor %}</div><p id="empty" hidden>找不到符合的內容，試試「記憶」或「BPM」。</p></dialog>
+</body></html>
