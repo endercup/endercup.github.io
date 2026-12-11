@@ -1,0 +1,14 @@
+---
+layout: default
+title: 思想關聯圖
+permalink: /map/
+---
+<main id="main" class="wrap block">
+<div class="row"><h1>思想關聯圖</h1><div class="zoom"><button aria-label="縮小">−</button><button aria-label="放大">＋</button><button>重設</button></div></div>
+<p class="caption">拖曳背景或節點，點選主題查看相關文章，點選文章開啟全文。</p>
+<div class="viewport"><div class="space"><svg aria-hidden="true"></svg>
+{% assign entries = site.pages | where_exp: "item", "item.stamp" | sort: "stamp" | reverse %}
+{% for item in entries %}<a href="{{ item.url }}" data-tags="{{ item.tags | jsonify | escape }}">{{ item.title | escape }}</a>{% endfor %}
+</div></div>
+<p class="caption">也可從<a href="/archive/">時間軸</a>依標籤瀏覽文章。</p>
+</main>

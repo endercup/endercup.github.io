@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["記憶","音遊","振動"]
 key: "dive"
 title: "RhyDive 的世界泡"
 category: "世界觀設計"

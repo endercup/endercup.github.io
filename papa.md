@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["記憶","AI"]
 key: "papa"
 title: "PAPA／大肥魚"
 category: "個人 AI 專案"

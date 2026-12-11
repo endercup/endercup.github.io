@@ -7,6 +7,7 @@ function openSearch() {
 document.querySelector(".search").onclick = openSearch;
 document.querySelector("#close").onclick = () => dialog.close();
 document.addEventListener("keydown", event => {
+  if (event.target.matches("input,textarea,select,[contenteditable]")) return;
   if (event.key === "/" && !dialog.open && !event.ctrlKey && !event.metaKey) {
     event.preventDefault();
     openSearch();

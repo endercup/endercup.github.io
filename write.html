@@ -1,0 +1,24 @@
+---
+layout: default
+title: 整理 Markdown
+permalink: /write/
+---
+<main class="reader" id="main">
+<h1>整理 Markdown</h1>
+<p class="caption">選擇純 Markdown 草稿，或直接貼上內文。內容只在這個分頁處理，關閉前請下載保存。</p>
+<form id="writer">
+<label>匯入草稿<input type="file" accept=".md,.txt,.markdown,text/plain"></label>
+<label>標題<input name="headline" required maxlength="100"></label>
+<label>摘要<input name="summary" maxlength="160" placeholder="留空時取內文開頭"></label>
+<div class="pair"><label>日期<input name="stamp" type="date" required></label><label>分類<input name="category" required value="創作筆記" maxlength="24"></label></div>
+<label>標籤（以逗號分隔）<input name="tags" required placeholder="記憶、AI、音遊"></label>
+<label>網址代稱<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" title="小寫英文字母、數字及連字號" maxlength="65"></label>
+<small id="permalink"></small>
+<label>內文<textarea name="body" required rows="12" placeholder="支援 Markdown 標題、段落、連結與清單"></textarea></label>
+<p id="notice" role="status"></p>
+<button type="submit" class="primary">下載發布檔</button>
+<a href="https://github.com/endercup/endercup.github.io/upload/main" target="_blank" rel="noopener" class="secondary">前往 GitHub 上傳</a>
+</form>
+<p class="caption">在 GitHub 選擇下載的 .md 檔，確認檔名與公開內容後按 Commit changes。網站會自動更新筆記、時間軸、搜尋與關聯圖。請只上傳準備公開的文字。</p>
+</main>
+<script defer src="/writer.js"></script>

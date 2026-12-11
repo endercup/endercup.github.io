@@ -19,15 +19,15 @@ layout: default
 {% for item in projects %}
 <a class="project" href="{{ item.url }}">
 <div class="art {{ item.art }}" aria-hidden="true"></div>
-<small>{{ item.category }}</small><h3>{{ item.title }}</h3><p>{{ item.summary }}</p>
+<small>{{ item.category | escape }}</small><h3>{{ item.title }}</h3><p>{{ item.summary }}</p>
 </a>
 {% endfor %}
 </div>
 </section>
 <section id="notes" class="wrap block">
-<h2>筆記</h2>
+<div class="row sectionHead"><h2>筆記</h2><a href="/archive/">依標籤與時間瀏覽</a></div>
 {% assign notes = site.pages | where: "section", "notes" | sort: "stamp" | reverse %}
-{% for item in notes %}<a class="entry" href="{{ item.url }}"><time>{{ item.stamp }}</time><strong>{{ item.title }}</strong><small>{{ item.category }}</small></a>{% endfor %}
+{% for item in notes %}<a class="entry" href="{{ item.url }}"><time>{{ item.stamp }}</time><strong>{{ item.title | escape }}</strong><small>{{ item.category | escape }}</small></a>{% endfor %}
 </section>
 <section id="about" class="wrap block"><h2>關於德杯</h2>
 <p>德杯（Endercup）參與社區型音樂遊戲 RhyDive 的文案創作，也在開發個人智慧體「大肥魚」。兩個專案碰巧都在處理記憶，一個讓玩家走進回憶，另一個讓對話能在日後接續。</p></section>

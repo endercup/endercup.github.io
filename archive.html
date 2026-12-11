@@ -1,0 +1,13 @@
+---
+layout: default
+title: 時間軸
+permalink: /archive/
+---
+<main id="main" class="wrap block archive">
+<h1>時間軸</h1>
+<div class="filters" aria-label="篩選文章"></div>
+{% assign pages = site.pages | where_exp: "item", "item.stamp" | sort: "stamp" | reverse %}
+{% for item in pages %}
+<a class="entry" data-tags="{{ item.tags | jsonify | escape }}" href="{{ item.url }}"><time>{{ item.stamp }}</time><strong>{{ item.title | escape }}</strong><small>{{ item.category | escape }}</small></a>
+{% endfor %}
+</main>

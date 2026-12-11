@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["製譜","音遊"]
 key: "piano"
 title: "鋼琴能當作對拍的基準嗎？"
 category: "製譜觀察"

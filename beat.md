@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["音遊","製譜"]
 key: "beat"
 title: "Aletheia Unveiled"
 category: "自製譜"

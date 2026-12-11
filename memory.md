@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["AI","記憶","音遊"]
 key: "memory"
 title: "兩種記憶，一個問題"
 category: "創作筆記"

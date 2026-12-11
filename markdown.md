@@ -1,5 +1,6 @@
 ---
 layout: default
+tags: ["寫作","AI"]
 key: "markdown"
 title: "從 Discord 到 .md"
 category: "寫作工具"

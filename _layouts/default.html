@@ -6,6 +6,11 @@
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}德杯</title>
 <meta name="description" content="{{ page.summary | default: '德杯的個人網站，收錄大肥魚、RhyDive 世界泡、音樂遊戲製譜與文字筆記。' | escape }}">
 <meta name="theme-color" content="#090a17">
+<link rel="canonical" href="https://endercup.github.io{{ page.url | escape }}">
+<meta property="og:title" content="{{ page.title | default: '德杯' | escape }}">
+<meta property="og:description" content="{{ page.summary | default: '德杯的個人 AI、音樂遊戲與創作筆記' | escape }}">
+<meta property="og:url" content="https://endercup.github.io{{ page.url | escape }}">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch {}</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/mark.svg">
 <script defer src="/site.js"></script>
@@ -14,15 +19,19 @@
 <a class="skip" href="#main">跳至正文</a>
 <header><div class="wrap bar">
 <a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">德杯</a>
-<nav><a href="/#projects">專案與創作</a><a href="/#notes">筆記</a><a href="/#about">關於</a></nav>
+<nav><a href="/#projects">專案與創作</a><a href="/#notes">筆記</a><a href="/map/">關聯圖</a><a href="/#about">關於</a></nav>
+<button id="theme" aria-label="切換明暗主題">☼</button>
 <button class="search" aria-label="搜尋全站" title="搜尋全站"></button>
 </div></header>
 {% assign entries = site.pages | where_exp: "item", "item.stamp" | sort: "stamp" | reverse %}
 {% if page.stamp %}
 <main id="main" class="reader">
-<a class="back" href="/#{{ page.section }}">{{ page.category }} ／ {{ page.stamp }}</a>
-<h1>{{ page.title }}</h1>
-<p class="lead">{{ page.summary }}</p>
+<a class="back" href="/#{{ page.section }}">{{ page.category | escape }} ／ {{ page.stamp }}</a>
+<h1>{{ page.title | escape }}</h1>
+<div class="reading"><span id="minutes"></span><button id="smaller" aria-label="縮小文字">A−</button><button id="larger" aria-label="放大文字">A＋</button><button id="spacing">加大行距</button><button id="resume" hidden>接續閱讀</button></div>
+<div id="progress"></div>
+<p class="lead">{{ page.summary | escape }}</p>
+<div class="tags">{% for tag in page.tags %}<a href="/archive/?tag={{ tag | url_encode | escape }}">{{ tag | escape }}</a>{% endfor %}</div>
 {% if page.art == 'dive' %}<div class="demo"><canvas aria-hidden="true"></canvas><button class="motion">暫停動畫</button></div>
 <p class="caption">拖曳世界泡，觀察兩組波紋重疊的變化。鍵盤可使用方向鍵移動。</p>{% endif %}
 {% if page.art == 'beat' %}
@@ -34,11 +43,16 @@
 <p class="caption">四拍節拍器，第一拍音高較高。聲音由瀏覽器合成。</p>{% endif %}
 <div class="prose">{{ content }}</div>
 <aside><h2>延伸閱讀</h2>
-{% for item in entries %}{% if page.related contains item.key %}<a class="entry" href="{{ item.url }}">{{ item.title }}<small>{{ item.category }}</small></a>{% endif %}{% endfor %}
+{% for item in entries %}
+{% assign linked = false %}
+{% for tag in page.tags %}{% if item.tags contains tag %}{% assign linked = true %}{% endif %}{% endfor %}
+{% if page.related contains item.key or linked %}{% unless item.url == page.url %}<a class="entry" href="{{ item.url }}">{{ item.title | escape }}<small>{{ item.category | escape }}</small></a>{% endunless %}{% endif %}{% endfor %}
+<a class="entry" href="/archive/">所有文章</a>
 </aside>
 </main>
 {% else %}{{ content }}{% endif %}
-<footer><div class="wrap row"><span>德杯　/　ENDERCUP</span><a href="#top">回到頁首</a></div></footer>
+<footer><div class="wrap row"><span>德杯　/　ENDERCUP</span><a href="/archive/">時間軸</a><a href="#top">回到頁首</a></div></footer>
 <dialog aria-label="搜尋全站"><div class="row"><input type="search" placeholder="搜尋專案、筆記或關鍵字" aria-label="搜尋關鍵字"><button id="close">關閉</button></div>
-<div id="results">{% for item in entries %}<a class="entry" href="{{ item.url }}" data-text="{{ item.content | strip_html | escape }}">{{ item.title }}<small>{{ item.category }}</small></a>{% endfor %}</div><p id="empty" hidden>找不到符合的內容，試試「記憶」或「BPM」。</p></dialog>
+<div id="results">{% for item in entries %}<a class="entry" href="{{ item.url }}" data-text="{{ item.tags | join: ' ' | escape }} {{ item.summary | escape }} {{ item.content | strip_html | escape }}">{{ item.title | escape }}<small>{{ item.category | escape }}</small></a>{% endfor %}</div><p id="empty" hidden>找不到符合的內容，試試「記憶」或「BPM」。</p></dialog>
+<script defer src="/garden.js"></script>
 </body></html>
