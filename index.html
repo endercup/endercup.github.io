@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101221">
+<meta name="description" content="安德杯的個人網站。收錄大肥魚、RhyDive 世界觀、自製譜與文字筆記。">
+<title>安德杯</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #101221;
+    --surface: #16182b;
+    --paper: #f4f2f9;
+    --ink: #171729;
+    --muted: #aab0c8;
+    --accent: #c9baff;
+    --line: #34384e;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--paper); font: 1rem/1.75 var(--sans); }
+  a { color: inherit; text-underline-offset: .27em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #9d80ff; outline-offset: 5px; }
+  .wrap { width: min(1120px, calc(100% - 112px)); margin-inline: auto; }
+  .skip { position: absolute; z-index: 3; left: 1rem; top: -5rem; background: var(--paper); color: var(--ink); padding: .5rem 1rem; }
+  .skip:focus { top: .5rem; }
+  header { border-bottom: 1px solid var(--line); }
+  .top { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 750; white-space: nowrap; }
+  .brand-mark { width: 17px; height: 13px; position: relative; display: inline-block; border: 1px solid var(--accent); transform: skewX(-24deg); box-shadow: 4px 3px 0 #7363b8; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(.9rem, 3vw, 2.4rem); }
+  nav a { text-decoration: none; color: var(--muted); font-size: .92rem; display: block; padding-block: .45rem; }
+  nav a:hover { color: var(--paper); }
+  .hero { min-height: 535px; position: relative; isolation: isolate; display: grid; align-items: center; overflow: hidden; }
+  .hero-art { position: absolute; z-index: -1; inset: 0 0 0 26%; pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at 54% 54%, #473d7747, transparent 63%); }
+  .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ground), transparent 25%), linear-gradient(0deg, var(--ground), transparent 26%, transparent 76%, var(--ground)); }
+  canvas { display: block; width: 100%; height: 100%; }
+  .hero-body { padding-block: 72px 78px; }
+  .eyebrow { margin: 0 0 1rem; font: .88rem/1.5 var(--mono); letter-spacing: .24em; color: var(--accent); }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 1.3rem; font-size: clamp(4.8rem, 10vw, 9.2rem); line-height: 1.06; letter-spacing: -.07em; font-weight: 850; }
+  .intro { max-width: 29rem; margin-bottom: 2rem; color: #dadbed; font-size: clamp(1.05rem, 1.5vw, 1.23rem); text-wrap: pretty; }
+  .button { display: inline-flex; align-items: center; min-height: 46px; padding: .45rem 1.05rem; border: 1px solid #746696; background: #19182d; border-radius: .28rem; text-decoration: none; font-weight: 650; }
+  .button:hover { background: #2c244a; border-color: var(--accent); }
+  .projects { padding: 52px 0 75px; border-top: 1px solid var(--line); }
+  .section-title { font-size: clamp(1.75rem, 4vw, 2.65rem); line-height: 1.25; letter-spacing: -.045em; margin-bottom: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .project { border: 1px solid var(--line); border-radius: .48rem; background: var(--surface); overflow: hidden; }
+  .project-visual { height: 126px; position: relative; overflow: hidden; background-color: #1b1d35; }
+  .memory { background: linear-gradient(145deg, #1b2341, #342447); }
+  .memory span { position: absolute; width: 92px; height: 62px; border: 1px solid #c1b5ff9c; border-radius: 12px; background: linear-gradient(140deg, #7c71d15e, #3c2b705e); top: 20px; left: calc(50% - 62px); transform: rotate(-22deg) skewX(14deg); }
+  .memory span:nth-child(2) { translate: 17px 13px; }
+  .memory span:nth-child(3) { translate: 34px 26px; box-shadow: 0 0 27px #9476ff36; }
+  .dive { background: radial-gradient(ellipse at 64% 70%, #4b3970, #182040 73%); }
+  .dive span { position: absolute; width: 96px; height: 96px; border: 1px solid #c4b3ff9c; border-radius: 50%; top: 14px; left: calc(50% - 72px); box-shadow: inset 0 0 22px #a589ff2b, 0 0 25px #7b9cff34; }
+  .dive span:nth-child(2) { translate: 47px 3px; }
+  .chart { background: linear-gradient(142deg, #201e3f, #3e2545); display: flex; gap: 4px; align-items: center; justify-content: center; }
+  .chart span { width: 2px; height: var(--height); background: #d7bbfa; opacity: .78; border-radius: 3px; }
+  .project-copy { padding: 1.2rem 1.24rem 1.3rem; }
+  .tag { font-size: .86rem; letter-spacing: .08em; font-weight: 650; color: var(--accent); margin-bottom: .37rem; }
+  .project h3 { font-size: clamp(1.23rem, 2.2vw, 1.53rem); line-height: 1.25; min-height: 2.5em; margin-bottom: .45rem; }
+  .project p:not(.tag) { color: #c9cee1; margin-bottom: .75rem; }
+  .project summary { cursor: pointer; color: #ded3ff; width: fit-content; font-weight: 650; }
+  .project details[open] summary { margin-bottom: .8rem; }
+  .project details p:last-child { margin-bottom: 0; }
+  .notes { background: var(--paper); color: var(--ink); padding: 74px 0 80px; }
+  .notes .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .notes .section-title { margin-bottom: 0; }
+  .note { border-top: 1px solid #bcb7cd; padding: 1.25rem 0 0; }
+  .note h3 { margin-bottom: .6rem; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.35; }
+  .note p { max-width: 40ch; color: #47445c; margin-bottom: 0; }
+  .note code { background: #e5dff3; padding: .08em .28em; border-radius: .2em; font-family: var(--mono); }
+  footer { padding-block: 1.35rem; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  footer a:hover { color: var(--paper); }
+  @media (max-width: 900px) {
+    .wrap { width: calc(100% - 64px); }
+    .grid { gap: .7rem; }
+    .project-copy { padding-inline: .9rem; }
+    .hero { min-height: 480px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 36px); }
+    .top { min-height: 65px; }
+    .hero { min-height: 430px; }
+    .hero-art { inset: 0 -26% 0 0; opacity: .6; }
+    .hero-art::after { background: linear-gradient(90deg, #101221 0%, #10122145 64%, transparent), linear-gradient(0deg, var(--ground), transparent 39%); }
+    .hero-body { padding-block: 61px; }
+    .grid { grid-template-columns: 1fr; gap: 1rem; }
+    .project h3 { min-height: 0; }
+    .project-copy { padding: 1.12rem; }
+    .projects, .notes { padding-block: 43px 52px; }
+    .notes .wrap { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  @media (max-width: 380px) {
+    .top { gap: .45rem; }
+    nav ul { gap: .65rem; }
+    nav a { font-size: .87rem; }
+    h1 { font-size: 4.35rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至主要內容</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>安德杯</a>
+    <nav aria-label="網站導覽">
+      <ul><li><a href="#projects">專案與創作</a></li><li><a href="#notes">筆記</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="site-title">
+    <div class="hero-art" aria-hidden="true"><canvas id="wave"></canvas></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow" lang="en">ENDERCUP</p>
+      <h1 id="site-title">安德杯</h1>
+      <p class="intro">咱是德杯。最近在做一個有長期記憶的個人 Agent，也在寫音遊的世界觀、研究怎麼把一首曲子做成譜。</p>
+      <a class="button" href="#projects">看看最近在做什麼</a>
+    </div>
+  </section>
+  <!-- 新增創作時，複製一個 project article，換掉標題、摘要和展開內容。 -->
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="section-title" id="projects-title">專案與創作</h2>
+      <div class="grid">
+        <article class="project">
+          <div class="project-visual memory" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="project-copy">
+            <p class="tag">個人 AI 專案</p>
+            <h3>PAPA／大肥魚</h3>
+            <p>一個有長期記憶、能自己執行任務的個人 Agent。</p>
+            <details>
+              <summary>設計方向</summary>
+              <p>PAPA 是 Persistent Autonomous Personal Agent，「大肥魚」是這個 Agent 的名字。</p>
+              <p>咱想讓它能在本機離線對話，也能把散落在不同對話裡的記憶串起來，在需要時想起來。另一個方向是讓它自己排程，隔一段時間也能接著做事。</p>
+            </details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual dive" aria-hidden="true"><span></span><span></span></div>
+          <div class="project-copy">
+            <p class="tag">音遊世界觀</p>
+            <h3>RhyDive 的世界泡</h3>
+            <p>如果一段回憶有自己的振動方式，兩段回憶碰在一起會怎樣？</p>
+            <details>
+              <summary>世界觀構想</summary>
+              <p>咱在 RhyDive 負責文案。這套構想把單段回憶叫作「世界泡」，回憶堆疊成「海」，進入回憶叫作「深潛」。</p>
+              <p>借用物理學的弦振動作比喻，每顆泡的振動代表記憶的形式和複雜度。泡與泡可能彼此干涉、產生共振，碰撞時就像兩個世界在交互作用。</p>
+            </details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-visual chart" aria-hidden="true">
+            <span style="--height:10px"></span><span style="--height:20px"></span><span style="--height:12px"></span><span style="--height:35px"></span><span style="--height:69px"></span><span style="--height:40px"></span><span style="--height:28px"></span><span style="--height:52px"></span><span style="--height:19px"></span><span style="--height:37px"></span><span style="--height:79px"></span><span style="--height:48px"></span><span style="--height:30px"></span><span style="--height:14px"></span><span style="--height:26px"></span><span style="--height:45px"></span><span style="--height:22px"></span><span style="--height:10px"></span>
+          </div>
+          <div class="project-copy">
+            <p class="tag">自製譜</p>
+            <h3 lang="en">Aletheia Unveiled</h3>
+            <p>從朋友的 BMS 裡拆拍點、變速和單音效，做一張自製譜。</p>
+            <details>
+              <summary>製譜筆記</summary>
+              <p>主 BPM 是 174。咱用實機確認了 116 和 348 的變速，也試著找出原譜在 STOP 之後重新對齊拍點的位置。</p>
+              <p>咱還想把不同樂器的單音效分開放到時間軸上，看看哪些聲音能當作對拍的基準。</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <h2 class="section-title" id="notes-title">筆記</h2>
+      <!-- 下一篇筆記可複製下方 article。 -->
+      <article class="note">
+        <h3>從 Discord 到 <code>.md</code></h3>
+        <p>咱最早是在 Discord 接觸 Markdown 的。要記一些語法，但那只是形式上的記憶。AI 浪潮之後，咱越來越習慣用 <code>.md</code> 寫東西。跟 <code>.txt</code> 比起來，它的可塑性高得多。</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><span>安德杯</span><a href="#top">回到頁首</a></div>
+</footer>
+<script>
+  const canvas = document.querySelector("#wave");
+  const ctx = canvas.getContext("2d");
+  const colors = ["#705dce", "#9c81f4", "#b6a3ff", "#7699f9", "#c5b4ff"];
+
+  function drawWave() {
+    if (!ctx) return;
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    for (let row = 0; row < 52; row++) {
+      const offset = (row - 25.5) / 25.5;
+      ctx.beginPath();
+      for (let point = 0; point <= 184; point++) {
+        const t = point / 184;
+        const envelope = Math.sin(Math.PI * t) ** 1.22;
+        const pulse = Math.sin(t * 10.5 + .8) * (.18 + offset * .092);
+        const curl = Math.sin(t * 22 - offset * 2.7) * .055;
+        const y = height * (.52 + envelope * (pulse + curl + offset * .145) - (t - .52) * .17);
+        if (point === 0) ctx.moveTo(0, y);
+        else ctx.lineTo(t * width, y);
+      }
+      ctx.globalAlpha = .23 + (1 - Math.abs(offset)) * .38;
+      ctx.strokeStyle = colors[row % colors.length];
+      ctx.lineWidth = row % 6 === 0 ? 1.1 : .65;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#cdbdff";
+    for (let dot = 0; dot < 36; dot++) {
+      const x = (((dot * 971) % 1013) / 1013) * width;
+      const y = (.18 + (((dot * 667 + 140) % 997) / 997) * .64) * height;
+      ctx.globalAlpha = .1 + (dot % 5) * .07;
+      ctx.fillRect(x, y, dot % 7 === 0 ? 2 : 1, dot % 7 === 0 ? 2 : 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  drawWave();
+  window.addEventListener("resize", drawWave);
+</script>
+</body>
+</html>
